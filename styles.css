@@ -1,0 +1,171 @@
+/* Global Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.navbar-brand {
+  font-weight: bold;
+}
+/* Main Content Styles */
+main {
+  min-height: 70vh;
+}
+h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid chocolate;
+}
+/* Card Styles */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+  width: 100%;
+  max-width: 100%;
+}
+/* Ảnh trái - Chữ phải */
+.card:nth-child(odd) {
+  flex-direction: row;
+  text-align: left;
+}
+/* Ảnh phải - Chữ trái */
+.card:nth-child(even) {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.card img {
+  width: 300px;
+  height: auto;
+  border-radius: 10px;
+  margin: 0 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.card-text {
+  flex: 1;
+  max-width: 60%;
+  margin-top: 1rem;
+  line-height: 1.8;
+}
+strong {
+  color: chocolate;
+}
+/* Footer Styles */
+footer {
+  background-color: #4a4e2f;
+  font-family: Garamond;
+  color: white;
+  padding: 2rem 0;
+}
+footer a {
+  color: #f8f9fa;
+  text-decoration: none;
+}
+footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+footer hr {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.list-unstyled li {
+  padding-top: 2px;
+}
+a {
+  text-decoration: none;
+}
+/* Dropdown Styles */
+.mega-dropdown {
+  position: static !important;
+}
+.mega-dropdown-menu {
+  padding: 20px 0;
+  width: 100%;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.175);
+  right: 0 !important;
+  left: auto !important;
+}
+/* Mobile-friendly dropdown */
+@media (max-width: 991.98px) {
+  .mega-dropdown-menu {
+    overflow-y: auto;
+    max-height: 70vh;
+    -webkit-overflow-scrolling: touch;
+  } 
+  body.dropdown-open {
+    overflow: hidden;
+  }
+}
+/* Hover effects */
+.nav-link:hover {
+  color: #dc3545 !important;
+}
+.navbar-brand:hover {
+  color: #dc3545 !important;
+}
+/* Active link style */
+.nav-link.active {
+  color: #dc3545 !important;
+  font-weight: bold;
+}
+/* Hover effect for cards */
+.card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+/* Image hover effect */
+.card img:hover {
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .card {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 20px;
+    max-width: 100%;
+  }
+  .card img {
+    width: 100%;
+    margin: 0 0 20px 0;
+    max-width: 500px;
+  }  
+  .card-text {
+    max-width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .card {
+    padding: 15px;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+  } 
+  .text-left, .text-right {
+    text-align: center !important;
+  }
+}
+@media (max-width: 576px) {
+  .card {
+    padding: 10px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}

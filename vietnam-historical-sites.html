@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Du lịch Việt Nam</title>
+    <link rel="icon" href="Anh_Thanh_Vien/NT.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .nav-link:hover {
+            color: #dc3545 !important;
+            }
+            .navbar-brand:hover {
+            color: #dc3545 !important;
+            }
+            /* Active link style */
+            .nav-link.active {
+            color: #dc3545 !important;
+            font-weight: bold;
+            }
+        .hero-section {
+            background-color: #dba38c;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            font-family: Garamond ;
+        }
+        .container{
+            font-family: Garamond ;
+        }
+        a{
+            text-decoration: none;
+        }     
+        .site-card {
+            transition: transform 0.3s;
+            margin-bottom: 30px;
+            margin-top: 20px;
+            height: 100%;
+        }
+        .list-unstyled li{
+            padding-top: 2px;
+        }   
+        .site-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }    
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }    
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+        }      
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #dc3545;
+        }        
+        footer {
+            background-color: #4a4e2f;
+            font-family: Garamond ;
+            color: white;
+        }    
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap'); 
+        .site-card {
+            transition: 0.3s all;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .site-card[style*="display: none"] {
+            opacity: 0;
+            transform: scale(0.95);
+            height: 0;
+            margin: 0;
+            padding: 0;
+        }
+        #searchInput {
+            padding: 12px 20px;
+            border: 2px solid #dc3545;
+            transition: all 0.3s;
+        }
+        #searchInput:focus {
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+            border-color: #dc3545;
+            outline: none;
+        }
+        strong {
+        color: #dc3545;
+        }
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .video-background iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 150vw;
+            height: 150vh;
+            transform: translate(-25vw, -25vh); /* căn giữa hoàn toàn */
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* màu đen, mờ 80% */
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Thanh navbar -->
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="vietnam-historical-sites.html">
+                <i class="fas fa-landmark me-2"></i>
+                Nhóm 6 Du lịch Việt Nam
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sites">Địa điểm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Liên hệ</a>
+                    </li>
+                    <!-- Thanh tìm kiếm trên desktop -->
+                    <li class="nav-item d-none d-lg-block ms-3">
+                        <div class="input-group">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm địa điểm..." aria-label="Search">
+                            <button class="btn btn-outline-danger" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </li>
+                    <!-- Nút tìm kiếm trên mobile -->
+                    <li class="nav-item d-lg-none mt-2">
+                        <button class="btn btn-outline-danger w-100" type="button" data-bs-toggle="collapse" data-bs-target="#mobileSearch">
+                            <i class="fas fa-search"></i> Tìm kiếm
+                        </button>
+                    </li>
+                </ul>
+                <!-- Thanh tìm kiếm dành cho mobile -->
+                <div class="collapse mt-2 d-lg-none w-100" id="mobileSearch">
+                    <div class="input-group">
+                        <input type="text" id="mobileSearchInput" class="form-control" placeholder="Tìm kiếm địa điểm..." aria-label="Search">
+                        <button class="btn btn-outline-danger" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Phần đầu trang -->
+    <section class="hero-section" id="home">
+        <!-- Video background -->
+        <div class="video-background">
+            <iframe src="https://www.youtube.com/embed/Sxhfof7Y8Gw?autoplay=1&mute=1&controls=0&loop=1&playlist=Sxhfof7Y8Gw&modestbranding=1&showinfo=0&rel=0"
+                    frameborder="0"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-overlay"></div>
+        <div class="container">
+            <h1 class="display-3 mb-4 fw-bold">DU LỊCH VIỆT NAM</h1>
+            <p class="lead mb-4">Khám phá những địa điểm du lịch hấp dẫn tại Việt Nam, từ những danh lam thắng cảnh tuyệt đẹp đến các di tích lịch sử mang đậm dấu ấn văn hóa, hứa hẹn mang đến những trải nghiệm khó quên.</p>
+            <a href="#about" class="btn btn-danger btn-lg">Khám phá ngay</a>
+        </div>
+    </section>
+    <!-- Phần giới thiệu -->
+    <section class="py-5 bg-light" id="about">
+        <div class="container">
+            <h2 class="text-center section-title">GIỚI THIỆU</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="Img/AnhThem/AnhVietNam(PhanGioiThieu).jpg" alt="Việt Nam" class="img-fluid rounded">
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="mb-3">Du lịch Việt Nam</h3>
+                    <p>Trang web này được tạo ra nhằm giới thiệu, quảng bá các khu du lịch của Việt Nam, góp phần giáo dục truyền thống yêu nước, lòng tự hào dân tộc cho thế hệ trẻ và khách du lịch trong nước và quốc tế.</p>
+                    <p>Chúng tôi cung cấp thông tin chi tiết về lịch sử, kiến trúc, ý nghĩa văn hóa của các địa điểm, cùng hướng dẫn tham quan, các sự kiện liên quan để bạn có thể hiểu sâu hơn về giá trị của những di sản quý báu này.</p>
+                    <a class="nav-link" href="#sites">
+                        <button class="btn btn-danger">Tìm hiểu thêm</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Phần nội dung -->
+    <section class="py-5" id="sites">
+        <div class="container">
+            <!-- Bộ lọc -->
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-12" style="text-align: center;">
+                        <h2 style="text-transform: uppercase;"><strong>Khám Phá Những Điểm Đến Hấp Dẫn Tại Việt Nam</strong></h2>
+                    </div>
+                    <div class="col-lg-4">
+                        <h4>Tất cả khác khu du lịch</h4>
+                        <button type="button" class="btn btn-outline-danger filter-btn" data-filter="all">Tất cả</button>
+                    </div>
+                    <div class="col-lg-4">
+                        <h4>Khu du lịch nổi tiếng đặc biệt</h4>
+                        <div class="btn-group" role="group" data-filter-group="highlight">
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="popular">Phổ biến nhất</button>
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="unesco">Di sản UNESCO</button>
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="nature">Thiên nhiên</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <h4>Khu Du lịch nổi tiếng theo vùng</h4>
+                        <div class="btn-group" role="group" data-filter-group="region">
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="north">Miền Bắc</button>
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="central">Miền Trung</button>
+                            <button type="button" class="btn btn-outline-danger filter-btn" data-filter="south">Miền Nam</button>
+                        </div>                   
+                    </div>
+                </div>
+            </div>
+            <br><br>
+            <div class="row g-3">
+                <!-- Địa đạo Củ Chi -->
+                <div class="col-md-6 col-lg-3 ">
+                    <div class="card site-card" data-category="all popular south">
+                        <img src="Img/HinhDiadaoCuChi/th (1).jpg" class="card-img-top" alt="Địa đạo Củ Chi">
+                        <div class="card-body">
+                            <h5 class="card-title">Địa đạo Củ Chi</h5>
+                            <p class="card-text">Hệ thống địa đạo dài hơn 250km, là hệ thống phòng thủ của quân và dân Củ Chi trong hai cuộc kháng chiến chống Pháp và chống Mỹ.</p>
+                            <a href="DiadaoCuChi.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#cuChiModal">Xem nhanh</a>
+                            <a href="DiaDiem/DiadaoCuChi.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>               
+                <!-- Điện Biên Phủ -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular north">
+                        <img src="Img/HinhChienTruongDienBienPhu/84585889-8044.jpg" class="card-img-top" alt="Điện Biên Phủ">
+                        <div class="card-body">
+                            <h5 class="card-title">Điện Biên Phủ</h5>
+                            <p class="card-text">Chiến trường lịch sử nơi diễn ra chiến thắng vang dội năm 1954, chấm dứt sự thống trị của thực dân Pháp tại Việt Nam.</p>
+                            <br>
+                            <a href="DienBienPhu.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dienBienModal">Xem nhanh</a>
+                            <a href="DiaDiem/DienBienPhu.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>               
+                <!-- Dinh Độc Lập -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular south">
+                        <img src="Img/HinhDinhDocLap/th (7).jpg" class="card-img-top" alt="Dinh Độc Lập">
+                        <div class="card-body">
+                            <h5 class="card-title">Dinh Độc Lập</h5>
+                            <p class="card-text">Công trình kiến trúc độc đáo tại TP.HCM, từng là nơi làm việc của Tổng thống Việt Nam Cộng Hòa trước năm 1975.</p>
+                            <br>
+                            <a href="DinhDocLap.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dinhDocLapModal">Xem nhanh</a>
+                            <a href="DiaDiem/DinhDocLap.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>              
+                <!-- Lăng Chủ tịch -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular north">
+                        <img src="Img/HinhLangBac/th (5).jpg" class="card-img-top" alt="Lăng Chủ tịch">
+                        <div class="card-body">
+                            <h5 class="card-title">Lăng Chủ tịch Hồ Chí Minh</h5>
+                            <p class="card-text">Công trình kiến trúc quan trọng tại Hà Nội, nơi lưu giữ thi hài của Chủ tịch Hồ Chí Minh, vị lãnh tụ kính yêu của dân tộc Việt Nam.</p>
+                            <a href="LangBac.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#langChuTichModal">Xem nhanh</a>
+                            <a href="DiaDiem/LangBac.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Start Đức Thiện Code-->
+                <!-- Phú Quốc  -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/PhuQuoc/2.png" class="card-img-top" alt="Khu du lich phu quoc">
+                        <div class="card-body">
+                            <h5 class="card-title">Phú Quốc </h5>
+                            <p class="card-text">Phú Quốc được mệnh danh là “đảo ngọc” bởi vẻ đẹp hoang sơ, quyến rũ với
+                                những bãi biển trải dài cùng làn nước trong xanh như ngọc.</p>
+                            <a href="PhuQuoc.html" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                data-bs-target="#phuquocModal">Xem nhanh</a>
+                            <a href="DiaDiem/PhuQuoc.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- U Minh Thượng  -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature south">
+                        <img src="Img/UMinhThuong/2.png" class="card-img-top" alt="Rừng ">
+                        <div class="card-body">
+                            <h5 class="card-title">Rừng U Minh Thượng </h5>
+                            <p class="card-text">Rừng U Minh Thượng - Kiên Giang, là một trong những khu rừng
+                                tràm ngập nước quý hiếm nhất thế giới, hệ sinh thái đa dạng, cảnh quan
+                                thiên nhiên hoang dã. </p>
+                            <a href="UMinhThuong.html" class="btn btn-outline-danger" data-bs-toggle="modal"
+                                data-bs-target="#UMinhThuongModal">Xem nhanh</a>
+                            <a href="DiaDiem/UMinhThuong.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Đức Thiện Code-->
+                <!-- Start Bảo Trâm Code-->
+                <!-- Phố cổ Hội An -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular unesco central">
+                    <img
+                        src="Img/HinhPhocoHoiAn/hoian1.png"
+                        class="card-img-top"
+                        alt="Phố cổ Hội An"
+                    /> 
+                    <div class="card-body">
+                        <h5 class="card-title">Phố cổ Hội An</h5>
+                        <p class="card-text">
+                        Phố cổ Hội An là một đô thị cổ nằm ở hạ lưu sông Thu Bồn,
+                        thuộc vùng đồng bằng ven biển tỉnh Quảng Nam, cách thành phố
+                        Đà Nẵng khoảng 30 km về phía Nam
+                        </p>
+                        <a
+                        href="PhocoHoiAn.html"
+                        class="btn btn-outline-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#PhocoHoiAnModal"
+                        >Xem nhanh</a
+                        >
+                        <a href="DiaDiem/Phocohoian.html" class="btn btn-outline-danger"
+                        >Xem chi tiết</a
+                        >
+                    </div>
+                    </div>
+                </div>
+                <!-- Thánh Địa Mỹ Sơn -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all unesco central">
+                    <img
+                        src="Img/HinhThanhDiaMySon/myson1.jpg"
+                        class="card-img-top"
+                        alt="Thánh Địa Mỹ Sơn"
+                    />
+                    <div class="card-body">
+                        <h5 class="card-title">Thánh Địa Mỹ Sơn</h5>
+                        <p class="card-text">
+                        Khu lịch thánh địa Mỹ Sơn được xây dựng từ khoảng thế kỷ thứ
+                        4, với hơn 70 đền tháp được xây dựng từ thế kỷ thứ VII-XIII.
+                        </p>
+                        <a
+                        href="ThanhDiaMySon.html"
+                        class="btn btn-outline-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#ThanhDiaMySonModal"
+                        >Xem nhanh</a
+                        >
+                        <a href="DiaDiem/ThanhDiaMySon.html" class="btn btn-outline-danger"
+                        >Xem chi tiết</a
+                        >
+                    </div>
+                    </div>
+                </div>
+                <!-- End Bảo Trâm Code-->
+                <!-- Start Nguyễn Giang Code-->
+                <!--Động Phong Nha - Kẻ Bàng-->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular unesco nature central">
+                        <img src="Img/HinhDongPhongNha/dong-phong-nha-ke-bang (2).png" class="card-img-top" alt="Động Phong Nha - Kẻ Bàng">
+                        <div class="card-body">
+                            <h5 class="card-title">Động Phong Nha - Kẻ Bàng</h5>
+                            <p class="card-text">Động Phong Nha ở Quảng Bình: Khám phá hang động 2 triệu năm tuổi và được UNESCO công nhận là di sản thiên nhiên thế giới.</p>
+                            <a href="Dongphonnha.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#phongNhaModal">Xem nhanh</a>
+                            <a href="DiaDiem/Dongphonnha.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!--Vịnh Hạ Long-->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular unesco nature north">
+                        <img src="Img/HinhVinhHaLong/gioithieu.jpg" class="card-img-top" alt="Vịnh Hạ Long">
+                        <div class="card-body">
+                            <h5 class="card-title">Vịnh Hạ Long</h5>
+                            <p class="card-text">Vịnh Hạ Long: được Unesco nhiều lần công nhận là Di sản thiên nhiên của Thế giới với hàng nghìn hòn đảo được làm nên bởi tạo hoá kỳ vĩ và sống động. </p>
+                            <a href="VinhHaLong.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#haLongModal">Xem nhanh</a>
+                            <a href="DiaDiem/VinhHaLong.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Nguyễn Giang Code-->
+                <!-- Cố đô Huế -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all unesco central">
+                        <img src="Img/CoDoHue/CoDoHue.jpg" class="card-img-top" alt="Cố đô Huế">
+                        <div class="card-body">
+                            <h5 class="card-title">Cố đô Huế</h5>
+                            <p class="card-text">Di sản văn hóa thế giới với những cung điện, lăng tẩm và kiến trúc cổ kính mang đậm dấu ấn triều Nguyễn.</p><br>
+                            <a href="Codohue.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#coDoHueModal">Xem nhanh</a>
+                            <a href="DiaDiem/Codohue.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chùa Một Cột (Hà Nội) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all north">
+                        <img src="Img/ChuaMotCot/ChuaMotCot.jpg" class="card-img-top" alt="Chùa Một Cột">
+                        <div class="card-body">
+                            <h5 class="card-title">Chùa Một Cột</h5>
+                            <p class="card-text">Ngôi chùa độc đáo với kiến trúc một cột, biểu tượng văn hóa và tâm linh của Hà Nội.</p><br>
+                            <a href="Chuamotcot.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#chuaMotCotModal">Xem nhanh</a>
+                            <a href="DiaDiem/Chuamotcot.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chợ Bến Thành (TP.HCM) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/ChoBenThanh/ChoBenThanh.jpg" class="card-img-top" alt="Chợ Bến Thành">
+                        <div class="card-body">
+                            <h5 class="card-title">Chợ Bến Thành</h5>
+                            <p class="card-text">Ngôi chợ nổi tiếng bậc nhất Sài Gòn, điểm đến lý tưởng để khám phá văn hóa và ẩm thực địa phương.</p><br>
+                            <a href="Chobenthanh.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#choBenThanhModal">Xem nhanh</a>
+                            <a href="DiaDiem/Chobenthanh.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Nhà thờ Đức Bà (TP.HCM) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/NhaThoDucBa/NhaThoDucBa.jpg" class="card-img-top" alt="Nhà thờ Đức Bà">
+                        <div class="card-body">
+                            <h5 class="card-title">Nhà thờ Đức Bà</h5>
+                            <p class="card-text">Biểu tượng kiến trúc Pháp giữa lòng Sài Gòn, điểm tham quan thu hút du khách và tín đồ Công giáo.</p><br>
+                            <a href="Nhathoducba.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#nhaThoDucBaModal">Xem nhanh</a>
+                            <a href="DiaDiem/Nhathoducba.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tháp Bà Ponagar (Nha Trang) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/ThapBaPonagar/ThapBaPonagar.jpg" class="card-img-top" alt="Tháp Bà Ponagar">
+                        <div class="card-body">
+                            <h5 class="card-title">Tháp Bà Ponagar</h5>
+                            <p class="card-text">Di tích văn hóa Chăm cổ kính, nơi tôn vinh nữ thần Ponagar, thu hút đông đảo du khách hành hương.</p><br>
+                            <a href="Thapbaponagar.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#thapBaPonagarModal">Xem nhanh</a>
+                            <a href="DiaDiem/Thapbaponagar.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Núi Bà Đen (Tây Ninh) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/NuiBaDen/NuiBaDen.jpg" class="card-img-top" alt="Núi Bà Đen">
+                        <div class="card-body">
+                            <h5 class="card-title">Núi Bà Đen</h5>
+                            <p class="card-text">Ngọn núi cao nhất miền Nam, điểm du lịch tâm linh và leo núi hấp dẫn tại Tây Ninh.</p><br><br>
+                            <a href="Nuibaden.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#nuiBaDenModal">Xem nhanh</a>
+                            <a href="DiaDiem/Nuibaden.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hang Sơn Đoòng (Quảng Bình) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature central">
+                        <img src="Img/HangSonDoong/HangSonDoong.jpg" class="card-img-top" alt="Hang Sơn Đoòng">
+                        <div class="card-body">
+                            <h5 class="card-title">Hang Sơn Đoòng</h5>
+                            <p class="card-text">Hang động lớn nhất thế giới với cảnh quan kỳ vĩ, hệ sinh thái độc đáo và những khối thạch nhũ khổng lồ.</p><br>
+                            <a href="Hangsondoong.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hangSonDoongModal">Xem nhanh</a>
+                            <a href="DiaDiem/Hangsondoong.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hồ Hoàn Kiếm (Hà Nội) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all north">
+                        <img src="Img/HoHoanKiem/HoHoanKiem.jpg" class="card-img-top" alt="Hồ Hoàn Kiếm">
+                        <div class="card-body">
+                            <h5 class="card-title">Hồ Hoàn Kiếm</h5>
+                            <p class="card-text">Biểu tượng của Hà Nội gắn liền với truyền thuyết Rùa thần và kiến trúc cổ kính của Tháp Rùa.</p><br>
+                            <a href="Hohoangkiem.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hoHoanKiemModal">Xem nhanh</a>
+                            <a href="DiaDiem/Hohoankiem.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bà Nà Hills (Đà Nẵng) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all popular nature central">
+                        <img src="Img/BaNaHills/BaNaHills.jpg" class="card-img-top" alt="Bà Nà Hills">
+                        <div class="card-body">
+                            <h5 class="card-title">Bà Nà Hills</h5>
+                            <p class="card-text">Khu du lịch nổi tiếng với cảnh quan tuyệt đẹp, Cầu Vàng ấn tượng và khí hậu mát mẻ quanh năm.</p><br>
+                            <a href="Banahills.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#baNaHillsModal">Xem nhanh</a>
+                            <a href="DiaDiem/Banahills.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Đèo Hải Vân -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all central">
+                        <img src="Img/DeoHaiVan/DeoHaiVan.jpg" class="card-img-top" alt="Đèo Hải Vân">
+                        <div class="card-body">
+                            <h5 class="card-title">Đèo Hải Vân</h5>
+                            <p class="card-text">Cung đường đèo đẹp nhất Việt Nam với cảnh quan hùng vĩ và những khúc cua ngoạn mục.</p><br>
+                            <a href="Deohaivan.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deoHaiVanModal">Xem nhanh</a>
+                            <a href="DiaDiem/Deohaivan.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Biển Mỹ Khê (Đà Nẵng) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature central">
+                        <img src="Img/BienMyKhe/BienMyKhe.jpg" class="card-img-top" alt="Biển Mỹ Khê">
+                        <div class="card-body">
+                            <h5 class="card-title">Biển Mỹ Khê</h5>
+                            <p class="card-text">Một trong những bãi biển đẹp nhất hành tinh với bờ cát trắng mịn và nước biển trong xanh.</p><br>
+                            <a href="Bienmykhe.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#bienMyKheModal">Xem nhanh</a>
+                            <a href="DiaDiem/Bienmykhe.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hồ Ba Bể (Bắc Kạn) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature north">
+                        <img src="Img/HoBaBe/HoBaBe.jpg" class="card-img-top" alt="Hồ Ba Bể">
+                        <div class="card-body">
+                            <h5 class="card-title">Hồ Ba Bể</h5>
+                            <p class="card-text">Hồ nước ngọt lớn nhất Việt Nam với cảnh quan thiên nhiên hoang sơ và hệ sinh thái đa dạng.</p><br>
+                            <a href="Hobabe.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#hoBaBeModal">Xem nhanh</a>
+                            <a href="DiaDiem/Hobabe.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Thác Bản Giốc (Cao Bằng) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature north">
+                        <img src="Img/ThacBanGioc/ThacBanGioc.jpg" class="card-img-top" alt="Thác Bản Giốc">
+                        <div class="card-body">
+                            <h5 class="card-title">Thác Bản Giốc</h5>
+                            <p class="card-text">Thác nước lớn nhất Việt Nam, tạo nên khung cảnh kỳ vĩ giữa núi non hùng vĩ.</p><br><br>
+                            <a href="Thacbangioc.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#thacBanGiocModal">Xem nhanh</a>
+                            <a href="DiaDiem/Thacbangioc.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cánh đồng quạt gió Bạc Liêu -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all south">
+                        <img src="Img/CanhDongQuatGioBacLieu/CanhDongQuatGioBacLieu.webp" class="card-img-top" alt="Cánh đồng quạt gió Bạc Liêu">
+                        <div class="card-body">
+                            <h5 class="card-title">Cánh đồng quạt gió Bạc Liêu</h5>
+                            <p class="card-text">Cánh đồng điện gió ấn tượng giữa biển trời, điểm check-in độc đáo của miền Tây.</p><br><br>
+                            <a href="Canhdongquatgio.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#canhDongQuatGioModal">Xem nhanh</a>
+                            <a href="DiaDiem/Canhdongquatgio.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Đồng bằng sông Cửu Long -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature south">
+                        <img src="Img/DongBangSongCuuLong/DongBangSongCuuLong.jpg" class="card-img-top" alt="Đồng bằng sông Cửu Long">
+                        <div class="card-body">
+                            <h5 class="card-title">Đồng bằng sông Cửu Long</h5>
+                            <p class="card-text">Vùng đất trù phú với hệ thống sông ngòi chằng chịt, chợ nổi đặc trưng và nền văn hóa miệt vườn đặc sắc.</p><br>
+                            <a href="Dongbangsongcuulong.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dongBangSongCuuLongModal">Xem nhanh</a>
+                            <a href="DiaDiem/Dongbangsongcuulong.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chùa Linh Ứng (Đà Nẵng) -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all central">
+                        <img src="Img/ChuaLinhUng/ChuaLinhUng.jpg" class="card-img-top" alt="Chùa Linh Ứng">
+                        <div class="card-body">
+                            <h5 class="card-title">Chùa Linh Ứng</h5>
+                            <p class="card-text">Ngôi chùa nổi tiếng với tượng Phật Quan Âm cao nhất Việt Nam và tầm nhìn bao quát biển Đà Nẵng.</p><br>
+                            <a href="Chualinhung.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#chuaLinhUngModal">Xem nhanh</a>
+                            <a href="DiaDiem/Chualinhung.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Thung lũng Mộc Châu -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature north">
+                        <img src="Img/ThungLungMocChau/ThungLungMocChau.jpg" class="card-img-top" alt="Thung lũng Mộc Châu">
+                        <div class="card-body">
+                            <h5 class="card-title">Thung lũng Mộc Châu</h5>
+                            <p class="card-text">Thiên đường hoa cải, hoa mận, đồi chè xanh mướt và không khí trong lành của vùng cao nguyên.</p><br>
+                            <a href="Thunglungmochau.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#mocChauModal">Xem nhanh</a>
+                            <a href="DiaDiem/Thunglungmochau.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Thác nước Moọc -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature central">
+                        <img src="Img/SuoiNuocMooc/SuoiNuocMooc.jpg" class="card-img-top" alt="Thác nước Moọc">
+                        <div class="card-body">
+                            <h5 class="card-title">Thác nước Moọc</h5>
+                            <p class="card-text">Dòng thác xanh ngọc tuyệt đẹp giữa rừng già, điểm đến lý tưởng cho những ai yêu thiên nhiên.</p><br>
+                            <a href="Suoinuocmooc.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#thacMoocModal">Xem nhanh</a>
+                            <a href="DiaDiem/Suoinuocmooc.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cao nguyên đá Đồng Văn -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature north">
+                        <img src="Img/CaoNguyenDaDongVan/CaoNguyenDaDongVan.jpg" class="card-img-top" alt="Cao nguyên đá Đồng Văn">
+                        <div class="card-body">
+                            <h5 class="card-title">Cao nguyên đá Đồng Văn</h5>
+                            <p class="card-text">Di sản địa chất toàn cầu với những dãy núi đá vôi hùng vĩ, văn hóa độc đáo và phong cảnh ngoạn mục.</p><br>
+                            <a href="Caonguyendadongvan.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#dongVanModal">Xem nhanh</a>
+                            <a href="DiaDiem/Caonguyendaodonvan.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vườn quốc gia Cát Tiên -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature south">
+                        <img src="Img/VuonQuocGiaCatTien/VuonQuocGiaCatTien.jpg" class="card-img-top" alt="Vườn quốc gia Cát Tiên">
+                        <div class="card-body">
+                            <h5 class="card-title">Vườn quốc gia Cát Tiên</h5>
+                            <p class="card-text">Khu bảo tồn thiên nhiên phong phú với hệ sinh thái đa dạng, là nơi lý tưởng cho các hoạt động khám phá sinh thái.</p><br>
+                            <a href="Vuonquocgiacattien.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#catTienModal">Xem nhanh</a>
+                            <a href="DiaDiem/Vuonquocgiacattien.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bãi Xép -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature central">
+                        <img src="Img/BaiXep/BaiXep.jpg" class="card-img-top" alt="Bãi Xép">
+                        <div class="card-body">
+                            <h5 class="card-title">Bãi Xép</h5>
+                            <p class="card-text">Bãi biển hoang sơ với bãi cát vàng óng ánh, làn nước trong xanh và khung cảnh yên bình hiếm có.</p><br>
+                            <a href="Baixep.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#baiXepModal">Xem nhanh</a>
+                            <a href="DiaDiem/Baixep.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Y Tý -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card site-card" data-category="all nature north">
+                        <img src="Img/YTy/YTy.jpg" class="card-img-top" alt="Y Tý">
+                        <div class="card-body">
+                            <h5 class="card-title">Y Tý</h5>
+                            <p class="card-text">Vùng đất mờ sương giữa núi rừng Tây Bắc, nổi bật với những thửa ruộng bậc thang và văn hóa bản địa độc đáo.</p><br>
+                            <a href="Yty.html" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#yTyModal">Xem nhanh</a>
+                            <a href="DiaDiem/Yty.html" class="btn btn-outline-danger">Xem chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Thành viên, những bạn đã cùng LNT làm nên trang web này -->
+    <section class="py-5 bg-light" id="team-members">
+        <div class="container">
+            <h2 class="text-center section-title col-lg-12">CẢM ƠN TẤT CẢ NHỮNG BẠN ĐÃ GÓP PHẦN TẠO NÊN TRANG WEB NÀY</h2>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-2 text-center mb-4">                    
+                    <a href="https://lnt1923050301.id.vn">
+                        <img src="Anh_Thanh_Vien/NT.png" alt="Ảnh Ngọc Tân" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                        <p><strong>Lê Ngọc Tân <br> 1923050301</strong></p>
+                    </a>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/DT.png" alt="Ảnh Đức Thiện" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Phạm Đức Thiện<br>1923050352</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/BT.png" alt="Ảnh Bảo Trâm" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Trần Bảo Trâm<br>1923050181</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/GN.png" alt="Ảnh Giang Nguyễn" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Nguyễn Thị Hương Giang<br>1923051154</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/MN.png" alt="Ảnh Minh Nhật" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Nguyễn Minh Nhật<br>1923050749</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>       
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0 text-left">               
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white">Trang chủ</a></li>
+                        <li><a href="#sites" class="text-white">Du lịch Việt Nam</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Du lịch Việt Nam</h5>
+                    <p class="mb-0">Khám phá và tìm hiểu Việt Nam</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-right">
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="text-white">Giới thiệu</a></li>
+                        <li><a href="contact.html" class="text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="mb-0">© 2025 Du lịch Việt Nam. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+    <script>
+        //Dùng để ẩn thanh navbar khi cuộn chuột
+        let lastScrollTop = 0;
+        window.addEventListener("scroll", function() {
+            let currentScroll = window.pageYOffset;
+            if (currentScroll > lastScrollTop) {
+                // Nếu cuộn xuống thì ẩn navbar
+                document.getElementById("navbar").style.top = "-500px";
+            } else {
+                // Nếu cuộn lên thì hiện navbar
+                document.getElementById("navbar").style.top = "0";
+            }
+            lastScrollTop = currentScroll;
+        });
+        // Ẩn navbar khi click vào link bên trong
+        document.querySelectorAll("#navbar a").forEach(link => {
+            link.addEventListener("click", function() {
+                document.getElementById("navbar").style.top = "-500px";
+            });
+        });
+        //Dùng để tìm kiếm
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const cards = document.querySelectorAll('.site-card');            
+            searchInput.addEventListener('input', function() {
+                const searchText = this.value.toLowerCase();
+                cards.forEach(card => {
+                    const title = card.querySelector('.card-title').textContent.toLowerCase();
+                    const parent = card.parentElement;
+                    if (searchText === '') {
+                        // Khi xóa hết text trong ô tìm kiếm
+                        parent.style.display = ''; // Hiển thị lại tất cả card
+                        return;
+                    }
+                    // Chỉ kiểm tra title và chuyển về chữ thường để so sánh
+                    if (title.includes(searchText)) {
+                        parent.style.display = ''; // Hiển thị card phù hợp
+                    } else {
+                        parent.style.display = 'none'; // Ẩn card không phù hợp
+                    }
+                });
+            });
+        });
+        //Bộ lọc
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = Array.from(document.querySelectorAll('.site-card'));
+            const container = document.querySelector('#sites .row');
+            let activeFilter = 'all';
+            //Lưu vị trí ban đầu của bộ lọc
+            const originalOrder = Array.from(container.children);
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.dataset.filter;                    
+                    // Cập nhật vị trí (card) hiện tại cho bộ lọc
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeFilter = filter;
+                    if (filter === 'all') {
+                        // Trả về vị trí mặc định khi ấn vào nút lọc tất cả
+                        originalOrder.forEach(card => {
+                            card.style.display = '';
+                            container.appendChild(card);
+                        });
+                    } else {
+                        // lọc và sắp xếp card cho nằm ở vị trí gần ngoài từ trái sang phải và từ trên xuống dưới
+                        cards.forEach(card => {
+                            const categories = card.dataset.category.split(' ');
+                            const parent = card.parentElement;                            
+                            if (categories.includes(filter)) {
+                                parent.style.display = '';
+                            } else {
+                                parent.style.display = 'none';
+                            }
+                        });
+                        sortedCards.forEach(card => container.appendChild(card));
+                    }
+                });
+            });
+        });        
+    </script>
+    <!-- Modals -->
+    <!-- Địa đạo Củ Chi Modal -->
+    <div class="modal fade" id="cuChiModal" tabindex="-1" aria-labelledby="cuChiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cuChiModalLabel">Địa đạo Củ Chi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhDiadaoCuChi/cu-chi.jpg" class="img-fluid mb-4" alt="Địa đạo Củ Chi">
+                    <h4>Lịch sử</h4>
+                    <p>Địa đạo Củ Chi là một hệ thống phòng thủ dưới lòng đất ở huyện Củ Chi, Thành phố Hồ Chí Minh. Được bắt đầu đào từ thời kháng chiến chống Pháp và được mở rộng trong thời kỳ chiến tranh Việt Nam.</p>
+                    
+                    <h4>Kiến trúc</h4>
+                    <p>Hệ thống địa đạo có chiều dài hơn 250km, bao gồm nhiều tầng, nhiều nhánh với các lối vào bí mật, các phòng hội họp, nhà bếp, bệnh xá, kho vũ khí và các cửa thoát hiểm. Địa đạo được thiết kế khéo léo để chống lại các cuộc tấn công của bom đạn và xâm nhập của kẻ thù.</p>
+                    
+                    <h4>Ý nghĩa lịch sử</h4>
+                    <p>Địa đạo Củ Chi là minh chứng cho sự thông minh, sáng tạo và tinh thần bất khuất của người dân Việt Nam trong chiến tranh. Nơi đây đã giúp quân và dân Củ Chi không chỉ tồn tại mà còn phát động được nhiều cuộc tấn công hiệu quả vào các căn cứ của đối phương.</p>
+                    
+                    <h4>Hoạt động tham quan</h4>
+                    <p>Du khách có thể trải nghiệm chui xuống địa đạo (đã được mở rộng cho khách du lịch), xem các hiện vật, vũ khí thời chiến, thử món mì Củ Chi đặc trưng, hoặc thực hành bắn súng tại trường bắn gần đó.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Điện Biên Phủ Modal -->
+    <div class="modal fade" id="dienBienModal" tabindex="-1" aria-labelledby="dienBienModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dienBienModalLabel">Điện Biên Phủ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhChienTruongDienBienPhu/84585889-8044.jpg" class="img-fluid mb-4" alt="Điện Biên Phủ">
+                    <h4>Lịch sử</h4>
+                    <p>Chiến dịch Điện Biên Phủ diễn ra từ ngày 13/3 đến 7/5/1954, là trận đánh cuối cùng và quyết định nhất trong cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam. Chiến thắng Điện Biên Phủ đã buộc Pháp phải ký Hiệp định Genève, công nhận độc lập, chủ quyền của Việt Nam.</p>                   
+                    <h4>Di tích</h4>
+                    <p>Di tích lịch sử Điện Biên Phủ bao gồm Bảo tàng Chiến thắng Điện Biên Phủ, Đồi A1, Hầm Đờ Cát, Tượng đài Chiến thắng Điện Biên Phủ, Nghĩa trang liệt sĩ Điện Biên, và nhiều công trình khác mang tính lịch sử và giáo dục sâu sắc.</p>                    
+                    <h4>Ý nghĩa lịch sử</h4>
+                    <p>Chiến thắng Điện Biên Phủ không chỉ có ý nghĩa lớn lao đối với cuộc kháng chiến chống thực dân Pháp của Việt Nam mà còn là một sự kiện có tầm vóc thời đại, góp phần thúc đẩy phong trào giải phóng dân tộc trên thế giới.</p>                    
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham quan Bảo tàng Chiến thắng Điện Biên Phủ, viếng thăm các di tích lịch sử như Đồi A1, Hầm De Castries, Tượng đài Chiến thắng và các điểm di tích khác trong khu vực.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Dinh Độc Lập Modal -->
+    <div class="modal fade" id="dinhDocLapModal" tabindex="-1" aria-labelledby="dinhDocLapModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dinhDocLapModalLabel">Dinh Độc Lập</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhDinhDocLap/th (11).jpg" class="img-fluid mb-4" alt="Dinh Độc Lập">
+                    <h4>Lịch sử</h4>
+                    <p>Dinh Độc Lập, còn được gọi là Dinh Thống Nhất, là một công trình kiến trúc lịch sử tại thành phố Hồ Chí Minh. Được xây dựng từ năm 1962 đến 1966, đây từng là nơi làm việc và cư trú của Tổng thống Việt Nam Cộng Hòa. Sự kiện xe tăng của quân Giải phóng tiến vào Dinh Độc Lập ngày 30/4/1975 đã đánh dấu sự kết thúc của chiến tranh Việt Nam.</p>
+                    
+                    <h4>Kiến trúc</h4>
+                    <p>Dinh Độc Lập được thiết kế bởi kiến trúc sư Ngô Viết Thụ, người đầu tiên đoạt giải Khôi Nguyên La Mã về kiến trúc. Công trình mang phong cách hiện đại, kết hợp với các yếu tố truyền thống của kiến trúc Việt Nam. Dinh có 4 tầng nổi, 1 tầng lửng, 1 sân thượng và 2 tầng hầm.</p>
+                    
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Dinh Độc Lập là chứng tích lịch sử quan trọng, nơi diễn ra nhiều sự kiện trọng đại trong lịch sử Việt Nam hiện đại. Hiện nay, công trình được bảo tồn nguyên vẹn và mở cửa cho công chúng tham quan.</p>
+                    
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham quan các phòng làm việc, phòng họp, thư viện, phòng chiếu phim, các phòng sinh hoạt, các khu vực hầm trú ẩn và cả sân thượng nơi có bãi đáp trực thăng. Các phòng trưng bày bên trong cung cấp thông tin phong phú về lịch sử của tòa nhà và các sự kiện lịch sử liên quan.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Lăng Chủ tịch Modal -->
+    <div class="modal fade" id="langChuTichModal" tabindex="-1" aria-labelledby="langChuTichModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="langChuTichModalLabel">Lăng Chủ tịch Hồ Chí Minh</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhLangBac/th (5).jpg" class="img-fluid mb-4" alt="Lăng Chủ tịch Hồ Chí Minh">
+                    <h4>Lịch sử</h4>
+                    <p>Lăng Chủ tịch Hồ Chí Minh được khởi công xây dựng ngày 2/9/1973, đúng vào dịp kỷ niệm 28 năm Ngày Quốc khánh Việt Nam và hoàn thành vào ngày 29/8/1975. Công trình được xây dựng nhằm lưu giữ thi hài của Chủ tịch Hồ Chí Minh, người sáng lập Đảng Cộng sản Việt Nam và Nhà nước Việt Nam Dân chủ Cộng hòa (nay là Cộng hòa Xã hội Chủ nghĩa Việt Nam).</p>
+                    
+                    <h4>Kiến trúc</h4>
+                    <p>Lăng Chủ tịch được xây dựng theo kiểu kiến trúc đài tưởng niệm truyền thống phương Đông kết hợp với phong cách hiện đại. Công trình có chiều cao 21,6m, chiều dài 41,2m và chiều rộng 21,8m. Lăng được xây dựng bằng đá hoa cương và các loại đá quý từ nhiều nơi trên đất nước.</p>
+                    
+                    <h4>Ý nghĩa</h4>
+                    <p>Lăng Chủ tịch Hồ Chí Minh không chỉ là nơi an nghỉ của Bác Hồ mà còn là biểu tượng của lòng biết ơn và kính trọng của nhân dân Việt Nam đối với vị lãnh tụ kính yêu của dân tộc. Đây cũng là một trong những điểm tham quan quan trọng nhất tại Thủ đô Hà Nội.</p>
+                    
+                    <h4>Tham quan</h4>
+                    <p>Du khách đến viếng Lăng Chủ tịch cần tuân thủ các quy định về trang phục và cách ứng xử. Ngoài Lăng Chủ tịch, khu vực này còn có Bảo tàng Hồ Chí Minh, Nhà sàn Bác Hồ, Chùa Một Cột và nhiều công trình kiến trúc quan trọng khác mà du khách có thể tham quan.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Đức Thiện Code-->
+    <!-- Phú Quốc  -->
+    <div class="modal fade" id="phuquocModal" tabindex="-1" aria-labelledby="phuquocModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="phuquocModalLabel">Phú Quốc </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/PhuQuoc/2.png" class="img-fluid mb-4" alt="Lăng Chủ tịch Hồ Chí Minh">
+                    <h4>Thiên nhiên tuyệt đẹp và khí hậu lý tưởng</h4>
+                    <p>Phú Quốc được mệnh danh là “đảo ngọc” bởi vẻ đẹp hoang sơ, quyến rũ với những bãi biển trải dài
+                        cùng làn nước trong xanh như ngọc. Những bãi biển nổi tiếng như Bãi Sao, Bãi Dài là điểm đến
+                        không thể bỏ qua với cát trắng mịn, sóng biển êm dịu, thích hợp cho các hoạt động tắm biển, lặn
+                        ngắm san hô hay chèo thuyền kayak.</p>
+
+                    <h4>Văn hóa bản địa độc đáo và di tích lịch sử</h4>
+                    <p>Phú Quốc không chỉ hấp dẫn du khách bởi cảnh đẹp thiên nhiên mà còn bởi những giá trị văn hóa đặc
+                        sắc và dấu ấn lịch sử sâu đậm. Một trong những điểm đến tiêu biểu là Nhà tù Phú Quốc – di tích
+                        lịch sử quốc gia, nơi ghi lại những năm tháng hào hùng và bi thương của các chiến sĩ cách mạng.
+                        Ngoài ra, du khách có thể ghé thăm Dinh Cậu – biểu tượng văn hóa, tín ngưỡng của người dân địa
+                        phương, nơi tổ chức lễ hội cầu ngư vào tháng 10 âm lịch hàng năm, thu hút đông đảo du khách tham
+                        gia. .</p>
+
+                    <h4>Đặc sản phong phú và hương vị biển cả</h4>
+                    <p>Ẩm thực Phú Quốc là sự kết hợp hài hòa giữa hương vị biển cả tươi ngon và các món ăn truyền thống
+                        mang đậm bản sắc địa phương. Du khách không thể bỏ qua các món đặc sản nổi tiếng như ghẹ Hàm
+                        Ninh – loại ghẹ chắc thịt, ngọt tự nhiên, được hấp hoặc nướng đơn giản nhưng vô cùng thơm ngon..
+                    </p>
+
+                    <h4> Hệ thống giải trí hiện đại và dịch vụ cao cấp</h4>
+                    <p>Bên cạnh vẻ đẹp thiên nhiên hoang sơ, Phú Quốc còn nổi bật với hệ thống giải trí hiện đại và các
+                        dịch vụ nghỉ dưỡng cao cấp..</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- U Minh Thượng -->
+    <div class="modal fade" id="UMinhThuongModal" tabindex="-1" aria-labelledby="UMinhThuongModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="UMinhThuongModalLabel">U Minh Thượng </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/UMinhThuong/2.png" class="img-fluid mb-4" alt="Rừng U Minh Thượng">
+                    <h4>Hệ sinh thái đa dạng và thiên nhiên hoang dã</h4>
+                    <p>Rừng U Minh Thượng là một trong hai khu rừng than bùn lớn nhất Việt Nam, nổi bật với hệ sinh thái
+                        phong phú và cảnh quan thiên nhiên độc đáo. Đây là nơi sinh sống của hơn 250 loài thực vật, 200
+                        loài chim và nhiều động vật quý hiếm như sếu đầu đỏ, rái cá lông mượt. Khung cảnh xanh mát, các
+                        con kênh rạch uốn lượn tạo nên bức tranh thiên nhiên kỳ vĩ, là điểm đến lý tưởng cho những ai
+                        yêu thích khám phá và nghiên cứu sinh học.</p>
+
+                    <h4>Giá trị lịch sử và văn hóa đặc sắc</h4>
+                    <p>Rừng U Minh Thượng không chỉ là báu vật thiên nhiên mà còn là di tích lịch sử quan trọng gắn liền
+                        với cuộc kháng chiến chống Mỹ cứu nước. Nơi đây từng là căn cứ cách mạng của quân dân miền Tây
+                        Nam Bộ, lưu giữ nhiều dấu ấn lịch sử hào hùng. Du khách có thể thăm các khu trưng bày hiện vật,
+                        tìm hiểu về cuộc sống gian khổ nhưng đầy tinh thần chiến đấu bất khuất của những người lính năm
+                        xưa.</p>
+
+                    <h4>Đặc sản địa phương độc đáo</h4>
+                    <p>Du khách đến Rừng U Minh Thượng không thể bỏ qua những món đặc sản mang đậm hương vị miền sông
+                        nước. Mật ong U Minh nổi tiếng thơm ngon, bổ dưỡng, được khai thác từ rừng tràm nguyên sinh. Cá
+                        lóc nướng trui, lẩu mắm, và các loại rau rừng tươi ngon mang đến trải nghiệm ẩm thực độc đáo,
+                        khó quên cho du khách khi ghé thăm vùng đất này.</p>
+
+                    <h4>Hoạt động du lịch sinh thái hấp dẫn</h4>
+                    <p>Rừng U Minh Thượng cung cấp nhiều hoạt động khám phá thú vị như chèo xuồng xuyên rừng, quan sát
+                        chim muông, câu cá giải trí. Khách tham quan có thể tham gia các tour sinh thái, hòa mình vào
+                        thiên nhiên hoang dã, tận hưởng không khí trong lành và cảm nhận sự bình yên giữa rừng tràm bạt
+                        ngàn. Đây là điểm đến lý tưởng cho những ai muốn tìm hiểu hệ sinh thái đặc trưng và thư giãn sau
+                        những ngày làm việc căng thẳng.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Đức Thiện Code-->
+    <!-- Start Bảo Trâm Code-->
+    <!-- Phố cổ Hội An Modal -->
+    <div
+      class="modal fade"
+      id="PhocoHoiAnModal"
+      tabindex="-1"
+      aria-labelledby="PhocoHoiAnModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="PhocoHoiAnModalLabel">Phố cổ Hội An</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="Img/HinhPhocoHoiAn/hoian6.jpg"
+              class="img-fluid mb-4"
+              alt="Phố cổ Hội An"
+            />
+            <h4>Lịch sử</h4>
+            <p>
+              Hội An là một thành phố thuộc tỉnh Quảng Nam có nhiều khu phố cổ
+              được xây từ thế kỷ 16 và vẫn còn tồn tại gần như nguyên vẹn đến
+              nay. Trong các tài liệu cổ của phương Tây, Hội An được gọi Faifo.
+              Phố cổ Hội An được công nhận là một di sản thế giới UNESCO từ năm
+              1999. Đây là địa điểm thu hút được rất nhiều khách Du Lịch Đà Nẵng
+              - Hội An.
+            </p>
+
+            <h4>Kiến trúc</h4>
+            <p>
+              Là một kiểu cảng thị truyền thống Đông Nam Á duy nhất ở Việt Nam,
+              hiếm có trên thế giới, Hội An giữ được gần như nguyên vẹn hơn một
+              nghìn di tích kiến trúc như phố xá, nhà cửa, hội quán, đình, chùa,
+              miếu, nhà thờ tộc, giếng cổ, mộ cổ… Đến đây du khách du lịch Hà
+              Nội Đà Nẵng sẽ có dịp chiêm ngưỡng các kiến trúc vừa có sắc thái
+              nghệ thuật truyền thống của Việt Nam, vừa thể hiện sự giao lưu hội
+              nhập văn hoá với các nước phương Đông và phương Tây.
+            </p>
+
+            <h4>Các di tích kiến trúc</h4>
+            <p>
+              Mặc dù phần lớn các ngôi nhà phố của Hội An ngày nay được hình
+              thành vào thời kỳ thuộc địa, nhưng trong khu phố cổ vẫn gìn giữ
+              được nhiều di tích phản ánh các giai đoạn lịch sử hình thành, hưng
+              hịnh và suy tàn của đô thị. Các loại hình kiến trúc từ thế kỷ 16
+              đến đầu thế kỷ 18 thường mang chức năng có bản, bị tác động bởi
+              nền kinh tế, yếu tố cảng thị của Hội An khi đó.Tiêu biểu cho giai
+              đoạn này là những bến thuyền, giếng nước, chùa chiền, đền miếu,
+              cầu, mộ, những nhà thờ tộc và các thương điếm.
+            </p>
+
+            <h4>Lễ hội truyền thống</h4>
+            <p>
+              Hội An có những lễ hội truyền thống đặc sắc Do từng là một thương
+              cảng sầm uất, là nơi giao lưu, buôn bán với nhiều quốc gia khác
+              nhau nên văn hóa Hội An cũng chịu sự ảnh hưởng của các nước này.
+              Điều đó đã tạo ra các lễ hội, tín ngưỡng, phong tục khác nhau, như
+              một nét chấm phá trong bức tranh phố Hội.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thánh Địa Mỹ Sơn Modal -->
+    <div
+      class="modal fade"
+      id="ThanhDiaMySonModal"
+      tabindex="-1"
+      aria-labelledby="ThanhDiaMySonModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="ThanhDiaMySonModalLabel">
+              Thánh Địa Mỹ Sơn
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="Img/HinhThanhDiaMySon/myson5(2).jpg"
+              class="img-fluid mb-4"
+              alt="Thánh Địa Mỹ Sơn"
+            />
+            <h4>Lịch sử</h4>
+            <p>
+              Thánh địa Mỹ Sơn được biết đến là một quần thể kiến trúc đền tháp
+              cổ của người Chăm pa. Theo những thông tin của sử sách, khu du
+              lịch thánh địa Mỹ Sơn được xây dựng từ khoảng thế kỷ thứ 4, với
+              hơn 70 đền tháp được xây dựng từ thế kỷ thứ VII-XIII.
+            </p>
+
+            <h4>Kiến trúc</h4>
+            <p>
+              Thánh địa Mỹ Sơn được biết đến là công trình nổi tiếng của vương
+              quốc Chăm pa, với rất nhiều đền đài với lối kiến trúc đặc sắc.
+              Theo thống kế, có hơn 70 công trình kiến trúc bằng gạch đá, được
+              xây dựng trải dài từ thế kỷ thứ 7 cho đến thế kỷ thứ 13. Điểm nổi
+              bật nhất bên trong Mỹ Sơn là những đền thờ chính, mỗi đền thờ lại
+              thờ một bộ Linga hoặc là hình tượng của Siva - vị thần bảo bộ của
+              các vị vua Chăm pa xưa. Mỗi thời kỳ lịch sử đều mang dấu ấn riêng,
+              mỗi đền tháp thờ những vị thần, vị triều đại vua khác nhau để cùng
+              nhau tạo nên những kiến trúc đặc sắc như bây giờ.
+            </p>
+
+            <h4>Giá trị văn hóa</h4>
+            <p>
+              Thánh địa Mỹ Sơn là một minh chứng cho sự phát triển của văn hóa
+              và nghệ thuật Chăm Pa, phản ánh sự giao thoa văn hóa giữa người
+              Chăm và các nền văn hóa khác như Ấn Độ. Các tác phẩm điêu khắc tại
+              đây thể hiện sự tôn kính đối với các vị thần Hindu và ghi lại
+              những dấu ấn quan trọng trong lịch sử Chăm Pa.
+            </p>
+
+            <h4>Giá trị du lịch</h4>
+            <p>
+              Hiện nay, thánh địa Mỹ Sơn là một điểm du lịch hấp dẫn, thu hút
+              nhiều du khách trong và ngoài nước. Với giá vé tham quan hợp lý và
+              các tour du lịch xuất phát từ các thành phố lân cận như Hội An, du
+              khách có thể dễ dàng khám phá và tìm hiểu về di sản văn hóa độc
+              đáo này. Thánh địa Mỹ Sơn không chỉ là một di tích lịch sử mà còn
+              là một biểu tượng của sự giao thoa văn hóa, nghệ thuật và tôn
+              giáo. Việc bảo tồn và phát huy giá trị của di sản này là một nhiệm
+              vụ quan trọng để giữ gìn và truyền dạy về nền văn hóa Chăm Pa cho
+              các thế hệ sau.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Bảo Trâm Code-->
+    <!-- Start Nguyễn Giang Code -->
+    <!-- Động Phong Nha Modal -->
+    <div class="modal fade" id="phongNhaModal" tabindex="-1" aria-labelledby="phongNhaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="phongNhaModalLabel">Động Phong Nha - Kẻ Bàng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhDongPhongNha/dong-phong-nha-ke-bang (2).png" class="img-fluid mb-4" alt="Động Phong Nha">
+                    <h4>Giới thiệu</h4>
+                    <p>Động Phong Nha - Kẻ Bàng là một phần của Vườn quốc gia Phong Nha-Kẻ Bàng, được UNESCO công nhận là Di sản Thiên nhiên Thế giới. Nằm ở tỉnh Quảng Bình, khu vực này nổi tiếng với hệ thống hang động kỳ vĩ.</p>
+                    
+                    <h4>Đặc điểm</h4>
+                    <p>Hệ thống hang động có tuổi địa chất khoảng 400 triệu năm, với nhiều hang động đẹp và độc đáo như: Động Phong Nha, Động Thiên Đường, Hang Sơn Đoòng - hang động lớn nhất thế giới.</p>
+                    
+                    <h4>Giá trị</h4>
+                    <p>Ngoài giá trị địa chất, khu vực này còn có hệ sinh thái đa dạng với nhiều loài động thực vật quý hiếm. Đây cũng là điểm du lịch hấp dẫn với nhiều hoạt động thám hiểm hang động.</p>
+                    
+                    <h4>Hoạt động du lịch</h4>
+                    <p>Du khách có thể tham gia các tour thuyền khám phá động Phong Nha, leo núi, thám hiểm hang động, và trải nghiệm văn hóa địa phương.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Vịnh Hạ Long Modal -->
+    <div class="modal fade" id="haLongModal" tabindex="-1" aria-labelledby="haLongModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="haLongModalLabel">Vịnh Hạ Long</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HinhVinhHaLong/gioithieu.jpg" class="img-fluid mb-4" alt="Vịnh Hạ Long">
+                    <h4>Giới thiệu</h4>
+                    <p>Vịnh Hạ Long là di sản thiên nhiên thế giới được UNESCO công nhận, nằm ở tỉnh Quảng Ninh. Vịnh có hơn 1.600 hòn đảo đá vôi với nhiều hình dạng độc đáo, tạo nên cảnh quan thiên nhiên tuyệt đẹp.</p>
+                    
+                    <h4>Địa chất và sinh thái</h4>
+                    <p>Vịnh Hạ Long có lịch sử địa chất kéo dài hơn 500 triệu năm. Khu vực này có hệ sinh thái đa dạng với nhiều loài sinh vật biển quý hiếm.</p>
+                    
+                    <h4>Văn hóa</h4>
+                    <p>Vịnh Hạ Long còn là nơi lưu giữ nhiều di tích lịch sử và văn hóa quan trọng, gắn liền với truyền thuyết và lịch sử đấu tranh của dân tộc.</p>
+                    
+                    <h4>Du lịch</h4>
+                    <p>Du khách có thể tham gia các tour thuyền tham quan vịnh, khám phá hang động, tắm biển, thưởng thức hải sản và trải nghiệm văn hóa địa phương.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Nguyễn Giang Code -->
+    <!-- Cố đô Huế Modal -->
+    <div class="modal fade" id="coDoHueModal" tabindex="-1" aria-labelledby="coDoHueModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="coDoHueModalLabel">Cố đô Huế</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/CoDoHue/CoDoHue.jpg" class="img-fluid mb-4" alt="Cố đô Huế">
+                    
+                    <h4>Lịch sử</h4>
+                    <p>Cố đô Huế từng là kinh đô của triều Nguyễn từ năm 1802 đến 1945. Đây là trung tâm chính trị, văn hóa và lịch sử quan trọng của Việt Nam. Quần thể di tích Cố đô Huế được UNESCO công nhận là Di sản Thế giới vào năm 1993.</p>
+
+                    <h4>Kiến trúc</h4>
+                    <p>Cố đô Huế bao gồm nhiều công trình kiến trúc như Hoàng thành, Tử Cấm Thành, lăng tẩm các vua Nguyễn và nhiều công trình khác. Kiến trúc kết hợp hài hòa giữa phong cách truyền thống Việt Nam với ảnh hưởng của Trung Hoa và phương Tây.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Cố đô Huế là biểu tượng của văn hóa và lịch sử Việt Nam, gắn liền với các sự kiện quan trọng trong suốt triều đại nhà Nguyễn. Nơi đây lưu giữ nhiều giá trị văn hóa, nghệ thuật và lịch sử quý báu.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham quan Đại Nội, các lăng tẩm như lăng Tự Đức, lăng Minh Mạng, lăng Khải Định, chùa Thiên Mụ, cùng các công trình kiến trúc cổ kính khác. Huế còn nổi tiếng với nền ẩm thực phong phú và các lễ hội truyền thống.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Chùa Một Cột Modal -->
+    <div class="modal fade" id="chuaMotCotModal" tabindex="-1" aria-labelledby="chuaMotCotModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chuaMotCotModalLabel">Chùa Một Cột (Hà Nội)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ChuaMotCot/ChuaMotCot.jpg" class="img-fluid mb-4" alt="Chùa Một Cột">
+                    
+                    <h4>Lịch sử</h4>
+                    <p>Chùa Một Cột, còn gọi là Liên Hoa Đài, được xây dựng vào năm 1049 dưới triều vua Lý Thái Tông. Ngôi chùa mang ý nghĩa biểu tượng của Phật giáo, được thiết kế mô phỏng hình ảnh một bông sen vươn lên từ mặt nước.</p>
+
+                    <h4>Kiến trúc</h4>
+                    <p>Chùa có cấu trúc độc đáo với một gian nhỏ nằm trên một cột đá duy nhất, tạo cảm giác như đang nổi trên mặt nước. Công trình phản ánh tinh thần thiền định và mỹ thuật kiến trúc thời Lý.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Chùa Một Cột là một trong những biểu tượng văn hóa và tôn giáo quan trọng của Việt Nam, đã nhiều lần được trùng tu qua các thời kỳ lịch sử. Hiện nay, nơi đây là điểm tham quan không thể bỏ qua khi đến Hà Nội.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể chiêm ngưỡng kiến trúc độc đáo, tham gia các hoạt động lễ chùa, tìm hiểu về lịch sử Phật giáo và tận hưởng không gian yên bình giữa lòng thủ đô.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Chợ Bến Thành Modal -->
+    <div class="modal fade" id="choBenThanhModal" tabindex="-1" aria-labelledby="choBenThanhModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="choBenThanhModalLabel">Chợ Bến Thành (TP.HCM)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ChoBenThanh/ChoBenThanh.jpg" class="img-fluid mb-4" alt="Chợ Bến Thành">
+                    
+                    <h4>Lịch sử</h4>
+                    <p>Chợ Bến Thành là một trong những biểu tượng lâu đời của TP.HCM, được xây dựng từ thế kỷ 19. Ban đầu, chợ nằm gần bến sông Sài Gòn và sau đó được di dời về vị trí hiện tại vào năm 1912.</p>
+
+                    <h4>Kiến trúc</h4>
+                    <p>Chợ Bến Thành có kiến trúc đặc trưng với mặt tiền tháp đồng hồ nổi bật. Không gian bên trong rộng lớn, chia thành nhiều khu vực với hàng trăm gian hàng kinh doanh đa dạng.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Không chỉ là nơi buôn bán sầm uất, chợ Bến Thành còn là một phần quan trọng trong đời sống văn hóa và lịch sử của TP.HCM. Đây là điểm giao thoa giữa truyền thống và hiện đại, thu hút nhiều du khách trong và ngoài nước.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham quan và mua sắm các mặt hàng đặc sản, thủ công mỹ nghệ, quần áo, giày dép và thưởng thức ẩm thực phong phú. Chợ đêm Bến Thành cũng là điểm đến hấp dẫn với không khí nhộn nhịp và các món ăn đường phố đặc sắc.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nhà thờ Đức Bà Modal -->
+    <div class="modal fade" id="nhaThoDucBaModal" tabindex="-1" aria-labelledby="nhaThoDucBaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nhaThoDucBaModalLabel">Nhà thờ Đức Bà (TP.HCM)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/NhaThoDucBa/NhaThoDucBa.jpg" class="img-fluid mb-4" alt="Nhà thờ Đức Bà">
+                    
+                    <h4>Lịch sử</h4>
+                    <p>Nhà thờ Đức Bà Sài Gòn được xây dựng từ năm 1877 đến 1880 dưới thời Pháp thuộc. Đây là một công trình mang dấu ấn lịch sử, là biểu tượng tôn giáo và văn hóa quan trọng của TP.HCM.</p>
+
+                    <h4>Kiến trúc</h4>
+                    <p>Nhà thờ được thiết kế theo phong cách kiến trúc Roman kết hợp Gothic, với hai tháp chuông cao 58m. Toàn bộ vật liệu xây dựng được nhập từ Pháp, đặc biệt là gạch đỏ không trát tường, giúp nhà thờ giữ được vẻ đẹp nguyên bản qua thời gian.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Nhà thờ Đức Bà không chỉ là nơi hành lễ của giáo dân Công giáo mà còn là điểm đến thu hút du khách bởi vẻ đẹp kiến trúc cổ kính và không gian linh thiêng giữa lòng thành phố.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể chiêm ngưỡng kiến trúc độc đáo, tham quan quảng trường phía trước với tượng Đức Mẹ Hòa Bình và tìm hiểu về lịch sử của nhà thờ. Nơi đây cũng là điểm chụp ảnh yêu thích của nhiều du khách khi đến TP.HCM.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tháp Bà Ponagar Modal -->
+    <div class="modal fade" id="thapBaPonagarModal" tabindex="-1" aria-labelledby="thapBaPonagarModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="thapBaPonagarModalLabel">Tháp Bà Ponagar (Nha Trang)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ThapBaPonagar/ThapBaPonagar.jpg" class="img-fluid mb-4" alt="Tháp Bà Ponagar">
+                    
+                    <h4>Lịch sử</h4>
+                    <p>Tháp Bà Ponagar là một quần thể đền tháp của người Chăm, được xây dựng vào khoảng thế kỷ VIII - XIII. Đây là nơi thờ nữ thần Ponagar, vị thần mẹ của người Chăm, và là một di tích quan trọng tại Nha Trang.</p>
+
+                    <h4>Kiến trúc</h4>
+                    <p>Quần thể Tháp Bà Ponagar gồm bốn ngôi tháp chính, trong đó tháp lớn nhất cao khoảng 23m, mang phong cách kiến trúc đặc trưng của người Chăm với gạch nung và hoa văn chạm khắc tinh xảo.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Tháp Bà Ponagar không chỉ có giá trị kiến trúc mà còn là nơi lưu giữ nhiều nét văn hóa, tín ngưỡng đặc sắc của người Chăm. Đây cũng là điểm hành hương quan trọng đối với người dân địa phương.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể chiêm ngưỡng kiến trúc cổ kính, tìm hiểu về văn hóa Chăm và tham gia lễ hội Tháp Bà Ponagar diễn ra vào tháng 3 âm lịch hằng năm. Ngoài ra, khu vực xung quanh tháp còn có suối khoáng nóng và các dịch vụ tắm bùn thư giãn.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Núi Bà Đen Modal -->
+    <div class="modal fade" id="nuiBaDenModal" tabindex="-1" aria-labelledby="nuiBaDenModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nuiBaDenModalLabel">Núi Bà Đen (Tây Ninh)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/NuiBaDen/NuiBaDen.jpg" class="img-fluid mb-4" alt="Núi Bà Đen">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Núi Bà Đen là ngọn núi cao nhất Nam Bộ với độ cao 986m, thuộc tỉnh Tây Ninh. Nơi đây không chỉ là điểm du lịch sinh thái hấp dẫn mà còn là trung tâm tâm linh quan trọng của khu vực.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Núi Bà Đen nổi tiếng với cảnh quan hùng vĩ, hệ thống chùa chiền linh thiêng và các tuyến cáp treo hiện đại giúp du khách dễ dàng di chuyển lên đỉnh núi để chiêm ngưỡng toàn cảnh Tây Ninh từ trên cao.</p>
+
+                    <h4>Giá trị tâm linh</h4>
+                    <p>Quần thể chùa Bà Đen gồm nhiều công trình như Chùa Bà, Chùa Hang, Chùa Trung, nơi thu hút hàng triệu phật tử hành hương mỗi năm, đặc biệt vào dịp lễ hội rằm tháng Giêng.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể leo núi theo các cung đường trekking hoặc sử dụng cáp treo để lên đỉnh. Trên đỉnh núi, bạn có thể chiêm ngưỡng tượng Phật Bà Tây Bổ Đà Sơn cao nhất châu Á, khám phá hang động và tận hưởng không khí trong lành.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hang Sơn Đoòng Modal -->
+    <div class="modal fade" id="hangSonDoongModal" tabindex="-1" aria-labelledby="hangSonDoongModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="hangSonDoongModalLabel">Hang Sơn Đoòng (Quảng Bình)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HangSonDoong/HangSonDoong.jpg" class="img-fluid mb-4" alt="Hang Sơn Đoòng">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Hang Sơn Đoòng thuộc Vườn quốc gia Phong Nha - Kẻ Bàng, tỉnh Quảng Bình. Đây là hang động lớn nhất thế giới, với hệ sinh thái độc đáo, những khối thạch nhũ khổng lồ và dòng sông ngầm kỳ vĩ.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Hang Sơn Đoòng có kích thước khổng lồ với chiều dài hơn 9km, trần hang cao tới 200m và rộng 150m. Bên trong hang có hệ thống rừng nguyên sinh, khí hậu riêng biệt và những măng đá cao tới 70m.</p>
+
+                    <h4>Giá trị tự nhiên</h4>
+                    <p>Hang Sơn Đoòng là một kỳ quan thiên nhiên hiếm có, thu hút các nhà khoa học và du khách thám hiểm từ khắp nơi trên thế giới. Việc bảo tồn và khai thác du lịch bền vững đang được triển khai để bảo vệ hệ sinh thái trong hang.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Việc khám phá Sơn Đoòng yêu cầu đăng ký tour thám hiểm chuyên nghiệp với thời gian kéo dài 4 - 6 ngày. Du khách sẽ băng qua rừng rậm, vượt sông và chinh phục những đoạn hang động kỳ vĩ để trải nghiệm vẻ đẹp nguyên sơ của thiên nhiên.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hồ Hoàn Kiếm Modal -->
+    <div class="modal fade" id="hoHoanKiemModal" tabindex="-1" aria-labelledby="hoHoanKiemModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="hoHoanKiemModalLabel">Hồ Hoàn Kiếm (Hà Nội)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HoHoanKiem/HoHoanKiem.jpg" class="img-fluid mb-4" alt="Hồ Hoàn Kiếm">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Hồ Hoàn Kiếm là biểu tượng văn hóa - lịch sử của Hà Nội, nằm ngay trung tâm thành phố. Hồ còn được gọi là Hồ Gươm, gắn liền với truyền thuyết vua Lê Lợi trả gươm thần cho Rùa Vàng.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Hồ có diện tích khoảng 12ha, bao quanh bởi những hàng cây xanh mát và các công trình kiến trúc nổi bật như Tháp Rùa, Đền Ngọc Sơn và Cầu Thê Húc sơn đỏ rực rỡ.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Hồ Hoàn Kiếm không chỉ là một di tích lịch sử mà còn là một không gian văn hóa quan trọng của thủ đô. Đây là nơi diễn ra nhiều sự kiện lớn và là điểm đến quen thuộc của người dân cũng như du khách.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi dạo quanh hồ, tham quan Đền Ngọc Sơn, chiêm ngưỡng Tháp Rùa hoặc ghé thăm các quán cà phê, phố cổ Hà Nội gần đó để tận hưởng không khí đặc trưng của thủ đô.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bà Nà Hills Modal -->
+    <div class="modal fade" id="baNaHillsModal" tabindex="-1" aria-labelledby="baNaHillsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="baNaHillsModalLabel">Bà Nà Hills (Đà Nẵng)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/BaNaHills/BaNaHills.jpg" class="img-fluid mb-4" alt="Bà Nà Hills">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Bà Nà Hills là một trong những khu du lịch nổi tiếng nhất Việt Nam, nằm trên đỉnh núi Chúa, cách trung tâm Đà Nẵng khoảng 25km. Nơi đây có khí hậu mát mẻ quanh năm và nhiều công trình kiến trúc ấn tượng.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Bà Nà Hills được mệnh danh là "chốn bồng lai tiên cảnh" với những công trình như Cầu Vàng, Làng Pháp, chùa Linh Ứng và hệ thống cáp treo đạt nhiều kỷ lục thế giới.</p>
+
+                    <h4>Giá trị du lịch</h4>
+                    <p>Với cảnh quan thiên nhiên hùng vĩ và tổ hợp giải trí Sun World Bà Nà Hills, nơi đây thu hút hàng triệu du khách mỗi năm. Hệ thống vui chơi, nhà hàng và khách sạn cao cấp mang đến trải nghiệm trọn vẹn cho du khách.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi cáp treo để lên đỉnh núi, tham quan các công trình nổi tiếng, thưởng thức ẩm thực đa dạng và trải nghiệm các trò chơi hấp dẫn tại Fantasy Park.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Đèo Hải Vân Modal -->
+    <div class="modal fade" id="deoHaiVanModal" tabindex="-1" aria-labelledby="deoHaiVanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deoHaiVanModalLabel">Đèo Hải Vân</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/DeoHaiVan/DeoHaiVan.jpg" class="img-fluid mb-4" alt="Đèo Hải Vân">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Đèo Hải Vân là một trong những cung đường đèo đẹp nhất Việt Nam, nằm giữa ranh giới tỉnh Thừa Thiên Huế và thành phố Đà Nẵng. Đèo có độ cao khoảng 500m so với mực nước biển, với những khúc cua uốn lượn đầy thử thách.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Đèo Hải Vân nổi tiếng với cảnh quan hùng vĩ, một bên là núi non trùng điệp, một bên là biển xanh bao la. Đây cũng là tuyến đường giao thông quan trọng nối miền Trung với miền Nam Việt Nam.</p>
+
+                    <h4>Giá trị lịch sử</h4>
+                    <p>Đèo Hải Vân từng là ranh giới giữa Đại Việt và Chiêm Thành, đóng vai trò quan trọng trong lịch sử quân sự. Trên đỉnh đèo có Hải Vân Quan, một công trình cổ từ thời nhà Nguyễn.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi xe máy hoặc ô tô để trải nghiệm cảnh đẹp trên đèo, dừng chân tại Hải Vân Quan để ngắm toàn cảnh biển Đà Nẵng và vịnh Lăng Cô, hoặc khám phá những cung đường mạo hiểm đầy thú vị.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Biển Mỹ Khê Modal -->
+    <div class="modal fade" id="bienMyKheModal" tabindex="-1" aria-labelledby="bienMyKheModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bienMyKheModalLabel">Biển Mỹ Khê (Đà Nẵng)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/BienMyKhe/BienMyKhe.jpg" class="img-fluid mb-4" alt="Biển Mỹ Khê">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Biển Mỹ Khê là một trong những bãi biển đẹp nhất Việt Nam, nằm ở thành phố Đà Nẵng. Với bãi cát trắng mịn, làn nước trong xanh và không gian thoáng đãng, nơi đây thu hút đông đảo du khách trong và ngoài nước.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Mỹ Khê được tạp chí Forbes bình chọn là một trong những bãi biển quyến rũ nhất hành tinh. Sóng biển êm đềm, thích hợp cho bơi lội, lướt sóng và nhiều hoạt động thể thao dưới nước.</p>
+
+                    <h4>Giá trị du lịch</h4>
+                    <p>Không chỉ là điểm đến lý tưởng để nghỉ dưỡng, biển Mỹ Khê còn nằm gần nhiều danh lam thắng cảnh nổi tiếng như Ngũ Hành Sơn, Bà Nà Hills và bán đảo Sơn Trà, giúp du khách có nhiều lựa chọn khám phá.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tắm biển, tham gia các trò chơi trên nước, thưởng thức hải sản tươi ngon và ngắm bình minh hoặc hoàng hôn tuyệt đẹp trên biển Mỹ Khê.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hồ Ba Bể Modal -->
+    <div class="modal fade" id="hoBaBeModal" tabindex="-1" aria-labelledby="hoBaBeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="hoBaBeModalLabel">Hồ Ba Bể (Bắc Kạn)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/HoBaBe/HoBaBe.jpg" class="img-fluid mb-4" alt="Hồ Ba Bể">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Hồ Ba Bể là hồ nước ngọt tự nhiên lớn nhất Việt Nam, nằm trong Vườn Quốc gia Ba Bể, tỉnh Bắc Kạn. Đây là một trong những hồ nước đẹp và quan trọng nhất trên thế giới, được UNESCO công nhận là khu Ramsar của thế giới.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Hồ có diện tích khoảng 500 ha, nằm giữa vùng núi đá vôi với hệ sinh thái đa dạng. Nước hồ trong xanh quanh năm, kết hợp với khung cảnh thiên nhiên hoang sơ, tạo nên một bức tranh thơ mộng.</p>
+
+                    <h4>Giá trị sinh thái</h4>
+                    <p>Hồ Ba Bể là nơi sinh sống của nhiều loài động thực vật quý hiếm, với hệ sinh thái nước ngọt phong phú. Ngoài ra, khu vực này còn có nhiều hang động, thác nước và những dãy núi đá vôi độc đáo.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi thuyền khám phá hồ, tham quan động Puông, thác Đầu Đẳng, ao Tiên và làng dân tộc Tày ven hồ. Ngoài ra, đây cũng là điểm đến lý tưởng cho các hoạt động trekking và khám phá thiên nhiên.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Thác Bản Giốc Modal -->
+    <div class="modal fade" id="thacBanGiocModal" tabindex="-1" aria-labelledby="thacBanGiocModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="thacBanGiocModalLabel">Thác Bản Giốc (Cao Bằng)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ThacBanGioc/ThacBanGioc.jpg" class="img-fluid mb-4" alt="Thác Bản Giốc">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Thác Bản Giốc là một trong những thác nước đẹp nhất Việt Nam, nằm tại huyện Trùng Khánh, tỉnh Cao Bằng. Đây là thác nước tự nhiên lớn nhất Đông Nam Á và là ranh giới tự nhiên giữa Việt Nam và Trung Quốc.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Thác Bản Giốc có chiều rộng khoảng 300m, với nhiều tầng nước đổ xuống từ độ cao hơn 30m, tạo nên cảnh quan hùng vĩ và thơ mộng. Dưới chân thác là dòng sông Quây Sơn trong xanh, uốn lượn qua những cánh đồng và núi đá vôi.</p>
+
+                    <h4>Giá trị du lịch</h4>
+                    <p>Thác Bản Giốc không chỉ là điểm đến thu hút du khách mà còn là biểu tượng của thiên nhiên hùng vĩ tại miền Bắc Việt Nam. Khu vực này còn có nhiều hang động kỳ thú như động Ngườm Ngao và các bản làng của dân tộc Tày, Nùng.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi thuyền trên sông Quây Sơn để ngắm nhìn thác từ nhiều góc độ, khám phá động Ngườm Ngao hoặc tham quan chùa Phật Tích Trúc Lâm Bản Giốc, một công trình tâm linh nổi bật trong khu vực.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cánh đồng quạt gió Bạc Liêu Modal -->
+    <div class="modal fade" id="canhDongQuatGioModal" tabindex="-1" aria-labelledby="canhDongQuatGioModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="canhDongQuatGioModalLabel">Cánh đồng quạt gió Bạc Liêu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/CanhDongQuatGioBacLieu/CanhDongQuatGioBacLieu.webp" class="img-fluid mb-4" alt="Cánh đồng quạt gió Bạc Liêu">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Cánh đồng quạt gió Bạc Liêu là một trong những trang trại điện gió lớn nhất Việt Nam, nằm cách trung tâm thành phố Bạc Liêu khoảng 20km. Đây là địa điểm du lịch nổi bật với khung cảnh độc đáo, thu hút nhiều du khách tham quan và check-in.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Cánh đồng quạt gió gồm hàng chục tua-bin gió khổng lồ, cao khoảng 80m, với sải cánh dài 42m, tạo nên khung cảnh ấn tượng giữa không gian biển trời rộng lớn.</p>
+
+                    <h4>Giá trị năng lượng</h4>
+                    <p>Dự án điện gió Bạc Liêu không chỉ có giá trị du lịch mà còn đóng vai trò quan trọng trong việc cung cấp nguồn năng lượng sạch, góp phần bảo vệ môi trường và phát triển bền vững.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đến tham quan khu vực gần tua-bin gió, tận hưởng không khí trong lành và chiêm ngưỡng cảnh quan đặc biệt này. Đây cũng là điểm đến lý tưởng để chụp ảnh và tận hưởng không gian yên bình giữa thiên nhiên.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Đồng bằng sông Cửu Long Modal -->
+    <div class="modal fade" id="dongBangSongCuuLongModal" tabindex="-1" aria-labelledby="dongBangSongCuuLongModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dongBangSongCuuLongModalLabel">Đồng bằng sông Cửu Long</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/DongBangSongCuuLong/DongBangSongCuuLong.jpg" class="img-fluid mb-4" alt="Đồng bằng sông Cửu Long">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Đồng bằng sông Cửu Long là vùng đất trù phú nằm ở phía Nam Việt Nam, bao gồm 13 tỉnh thành. Đây là vùng đồng bằng lớn nhất cả nước, được bồi đắp bởi hệ thống sông Mekong, mang lại nguồn tài nguyên dồi dào cho nông nghiệp và thủy sản.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Khu vực này nổi tiếng với hệ thống kênh rạch chằng chịt, vườn trái cây sum suê, chợ nổi đặc sắc và đời sống văn hóa phong phú của các dân tộc Kinh, Khmer, Hoa.</p>
+
+                    <h4>Giá trị kinh tế</h4>
+                    <p>Đồng bằng sông Cửu Long là vựa lúa lớn nhất Việt Nam, cung cấp phần lớn sản lượng gạo xuất khẩu. Ngoài ra, đây còn là trung tâm nuôi trồng thủy sản, đặc biệt là cá tra, tôm và nhiều loại trái cây nhiệt đới.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể khám phá chợ nổi Cái Răng, tham quan các vườn trái cây ở Tiền Giang, Bến Tre, hoặc ghé thăm rừng tràm Trà Sư, khu du lịch sinh thái Gáo Giồng để trải nghiệm thiên nhiên hoang sơ.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Chùa Linh Ứng (Đà Nẵng) Modal -->
+    <div class="modal fade" id="chuaLinhUngModal" tabindex="-1" aria-labelledby="chuaLinhUngModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chuaLinhUngModalLabel">Chùa Linh Ứng (Đà Nẵng)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ChuaLinhUng/ChuaLinhUng.jpg" class="img-fluid mb-4" alt="Chùa Linh Ứng (Đà Nẵng)">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Chùa Linh Ứng là một trong những ngôi chùa linh thiêng và nổi tiếng nhất tại Đà Nẵng. Tọa lạc trên bán đảo Sơn Trà, chùa có vị trí tuyệt đẹp với hướng nhìn ra biển Đông, tạo nên một khung cảnh hùng vĩ và thanh tịnh.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Chùa Linh Ứng nổi bật với tượng Phật Quan Âm cao 67m, được xem là tượng Phật Quan Âm cao nhất Việt Nam. Bức tượng quay mặt ra biển, thể hiện sự che chở và bình an cho ngư dân cũng như người dân địa phương.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Chùa không chỉ là nơi thờ tự linh thiêng mà còn là điểm du lịch tâm linh hấp dẫn, thu hút hàng ngàn du khách đến tham quan và cầu bình an mỗi năm.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể chiêm ngưỡng kiến trúc đặc sắc của chùa, dạo bước trong khuôn viên rộng lớn với nhiều công trình Phật giáo, đồng thời tận hưởng khung cảnh thiên nhiên tuyệt đẹp với núi rừng và biển cả.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Thung lũng Mộc Châu Modal -->
+    <div class="modal fade" id="mocChauModal" tabindex="-1" aria-labelledby="mocChauModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="mocChauModalLabel">Thung lũng Mộc Châu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/ThungLungMocChau/ThungLungMocChau.jpg" class="img-fluid mb-4" alt="Thung lũng Mộc Châu">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Thung lũng Mộc Châu là điểm đến hấp dẫn với khung cảnh thiên nhiên tuyệt đẹp, không khí trong lành và những cánh đồng hoa bạt ngàn.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Mộc Châu nổi tiếng với đồi chè xanh mướt, hoa cải trắng phủ kín những sườn đồi vào mùa đông và hoa mận nở rộ vào mùa xuân, tạo nên một bức tranh thiên nhiên tuyệt đẹp.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Khu vực này cũng là nơi sinh sống của nhiều dân tộc thiểu số với những nét văn hóa độc đáo, đặc biệt là người Thái và người H'Mông.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể khám phá các điểm đến như đồi chè trái tim, rừng thông bản Áng, thác Dải Yếm và trải nghiệm văn hóa bản địa tại các bản làng.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Thác nước Moọc Modal -->
+    <div class="modal fade" id="thacMoocModal" tabindex="-1" aria-labelledby="thacMoocModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="thacMoocModalLabel">Thác nước Moọc</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/SuoiNuocMooc/SuoiNuocMooc.jpg" class="img-fluid mb-4" alt="Thác nước Moọc">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Thác nước Moọc là một trong những điểm đến thiên nhiên hoang sơ và kỳ vĩ, nổi bật với dòng nước xanh ngọc bích chảy giữa khu rừng nhiệt đới.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Thác nước trong vắt, có hệ thống suối và hồ nước tự nhiên, nơi du khách có thể chèo thuyền, tắm suối và tận hưởng cảnh quan xanh mát.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Khu vực này là nơi sinh sống của nhiều loài động thực vật quý hiếm, góp phần bảo tồn hệ sinh thái đa dạng của vùng Phong Nha - Kẻ Bàng.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể đi bộ đường mòn xuyên rừng, bơi lội trong hồ nước tự nhiên hoặc tham gia các hoạt động du lịch sinh thái đầy hấp dẫn.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Vườn quốc gia Cát Tiên Modal -->
+    <div class="modal fade" id="catTienModal" tabindex="-1" aria-labelledby="catTienModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="catTienModalLabel">Vườn quốc gia Cát Tiên</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/VuonQuocGiaCatTien/VuonQuocGiaCatTien.jpg" class="img-fluid mb-4" alt="Vườn quốc gia Cát Tiên">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Vườn quốc gia Cát Tiên là khu bảo tồn thiên nhiên nổi tiếng, được UNESCO công nhận là Khu dự trữ sinh quyển thế giới, với hệ sinh thái rừng nhiệt đới phong phú và đa dạng.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Vườn quốc gia sở hữu nhiều loài động thực vật quý hiếm như tê giác Java, voi châu Á, cùng thảm thực vật rừng nguyên sinh phong phú.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Khu vực còn lưu giữ nhiều di tích khảo cổ học quan trọng của nền văn hóa cổ đại, bên cạnh đó là nơi sinh sống của cộng đồng dân tộc thiểu số với nét văn hóa đặc sắc.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham gia các hoạt động như đi bộ xuyên rừng, ngắm động vật hoang dã ban đêm, hoặc chèo thuyền khám phá sông Đồng Nai thơ mộng.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Cao nguyên đá Đồng Văn Modal -->
+    <div class="modal fade" id="dongVanModal" tabindex="-1" aria-labelledby="dongVanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dongVanModalLabel">Cao nguyên đá Đồng Văn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/CaoNguyenDaDongVan/CaoNguyenDaDongVan.jpg" class="img-fluid mb-4" alt="Cao nguyên đá Đồng Văn">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Cao nguyên đá Đồng Văn là Công viên địa chất toàn cầu được UNESCO công nhận, nổi bật với những dãy núi đá vôi hùng vĩ và cảnh quan độc đáo.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Khu vực này sở hữu địa hình núi đá hiểm trở, những ruộng bậc thang xanh mướt, cùng hệ thống hang động và thung lũng tuyệt đẹp.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Không chỉ là thắng cảnh thiên nhiên, Đồng Văn còn là nơi lưu giữ những giá trị văn hóa đặc sắc của các dân tộc Mông, Lô Lô, Tày và Dao với chợ phiên độc đáo và các lễ hội truyền thống.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tham quan cột cờ Lũng Cú, dinh thự vua Mèo, và khám phá các phiên chợ vùng cao đầy màu sắc văn hóa bản địa.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Y Tý Modal -->
+    <div class="modal fade" id="yTyModal" tabindex="-1" aria-labelledby="yTyModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="yTyModalLabel">Y Tý</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/YTy/YTy.jpg" class="img-fluid mb-4" alt="Y Tý">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Y Tý là một xã vùng cao thuộc huyện Bát Xát, tỉnh Lào Cai, nổi tiếng với khung cảnh thiên nhiên hoang sơ, những thửa ruộng bậc thang tuyệt đẹp và biển mây bồng bềnh.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Y Tý nằm ở độ cao gần 2.000m so với mực nước biển, là nơi lý tưởng để săn mây, khám phá những bản làng của người Hà Nhì, Dao, Mông với kiến trúc trình tường độc đáo.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Vùng đất này lưu giữ nhiều nét văn hóa đặc sắc với những lễ hội truyền thống và phong tục tập quán đặc trưng của đồng bào dân tộc thiểu số.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể trekking qua các bản làng, chiêm ngưỡng thửa ruộng bậc thang mùa lúa chín, và trải nghiệm săn mây tuyệt đẹp vào những ngày trời quang đãng.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bãi Xép Modal -->
+    <div class="modal fade" id="baiXepModal" tabindex="-1" aria-labelledby="baiXepModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="baiXepModalLabel">Bãi Xép</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="Img/BaiXep/BaiXep.jpg" class="img-fluid mb-4" alt="Bãi Xép">
+                    
+                    <h4>Giới thiệu</h4>
+                    <p>Bãi Xép là một bãi biển hoang sơ nằm tại thành phố Quy Nhơn, tỉnh Bình Định, nổi tiếng với cát vàng mịn màng, làn nước trong xanh và khung cảnh thiên nhiên thơ mộng.</p>
+
+                    <h4>Đặc điểm nổi bật</h4>
+                    <p>Không chỉ có bãi biển tuyệt đẹp, Bãi Xép còn sở hữu những bãi đá đen kỳ vĩ, đồng cỏ xanh mướt cùng những đồi cát vàng trải dài hấp dẫn du khách.</p>
+
+                    <h4>Giá trị văn hóa</h4>
+                    <p>Khu vực này vẫn giữ được nét nguyên sơ, là nơi lý tưởng để trải nghiệm cuộc sống yên bình của ngư dân địa phương và thưởng thức hải sản tươi ngon.</p>
+
+                    <h4>Tham quan</h4>
+                    <p>Du khách có thể tắm biển, leo đồi cỏ ngắm toàn cảnh bãi biển, hoặc lặn ngắm san hô và khám phá cuộc sống làng chài ven biển.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

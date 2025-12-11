@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="icon" href="Anh_Thanh_Vien/NT.png">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Assuming you have a CSS file for styles -->
+    <style>
+        /* Global Styles */
+        body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f8f9fa;
+        }
+        .navbar {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand {
+        font-weight: bold;
+        }
+        /* Main Content Styles */
+        main {
+        min-height: 70vh;
+        }
+        h2 {
+        margin-bottom: 1.5rem;
+        text-align: center;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid chocolate;
+        }
+        /* Card Styles - Giữ nguyên từ code của bạn và bổ sung thêm responsive */
+        .card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px;
+        border: 1px solid #ddd;
+        margin-bottom: 20px;
+        max-width: fit-content;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        background-color: #fff;
+        }
+        /* Ảnh trái - Chữ phải */
+        .card:nth-child(odd) {
+        flex-direction: row;
+        text-align: left;
+        }
+        /* Ảnh phải - Chữ trái */
+        .card:nth-child(even) {
+        flex-direction: row-reverse;
+        text-align: right;
+        }
+        .card img {
+        width: 300px; /* Kích thước ảnh */
+        height: auto;
+        border-radius: 10px;
+        margin: 0 10px;
+        flex-shrink: 0; /* Đảm bảo ảnh không bị co lại */
+        }
+        .card-text {
+        flex: 1; /* Để phần chữ chiếm hết phần còn lại */
+        max-width: 60%; /* Giới hạn chiều rộng phần chữ */
+        margin-top: 1rem;
+        line-height: 1.8;
+        }
+        strong {
+        color: #dc3545;
+        }
+        /* Footer Styles - Từ code của bạn */
+        footer {
+        background-color: #4a4e2f;
+        font-family: Garamond;
+        color: white;
+        padding: 2rem 0;
+        }
+        footer a {
+        color: #f8f9fa;
+        text-decoration: none;
+        }
+        footer a:hover {
+        color: #fff;
+        text-decoration: underline;
+        }
+        footer hr {
+        background-color: rgba(255, 255, 255, 0.2);
+        }
+        .list-unstyled li {
+        padding-top: 2px;
+        }
+        a {
+        text-decoration: none;
+        }
+        /* Dropdown Styles - Từ code của bạn */
+        .dropdown {
+        position: relative;
+        display: inline-block;
+        }  
+        .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9; 
+        width: 130px;
+        height: auto;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+        }
+        .dropdown:hover .dropdown-content {
+        display: block;
+        }
+        .menu {
+        list-style-type: none;
+        }
+        #hovermenu {
+        color: var(--bs-navbar-color);
+        }
+        #hovermenu:hover {
+        color: var(--bs-nav-link-hover-color);
+        }
+        #hoverdetail:hover {
+        color: #4a4e2f;
+        }
+        #hoverdetail {
+        color: black;
+        }
+        /* Hover effects */
+        .nav-link:hover {
+        color: #dc3545 !important;
+        }
+        .navbar-brand:hover {
+        color: #dc3545 !important;
+        }
+        /* Active link style */
+        .nav-link.active {
+        color: #dc3545 !important;
+        font-weight: bold;
+        }
+        /* Hover effect for cards */
+        .card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        /* Image hover effect */
+        .card img:hover {
+        opacity: 0.9;
+        transition: opacity 0.3s ease;
+        }
+        /* Responsive Styles - Phần quan trọng để ảnh hiển thị phía trên văn bản khi màn hình nhỏ */
+        @media (max-width: 992px) {
+        .card {
+            flex-direction: column !important; /* Ghi đè cả odd và even */
+            text-align: center !important; /* Ghi đè để căn giữa cả text cho odd và even */
+            padding: 20px;
+            max-width: 100%;
+        }  
+        .card img {
+            width: 100%;
+            margin: 0 0 20px 0;
+            max-width: 500px; /* Giới hạn ảnh không quá to trên mobile */
+        }  
+        .card-text {
+            max-width: 100%; /* Cho phép text chiếm 100% chiều rộng khi ở dưới ảnh */
+        }
+        }
+        @media (max-width: 768px) {
+        .card {
+            padding: 15px;
+        }  
+        h2 {
+            font-size: 1.8rem;
+        }  
+        .text-left, .text-right {
+            text-align: center !important;
+        }
+        }
+        @media (max-width: 576px) {
+        .card {
+            padding: 10px;
+        }  
+        h2 {
+            font-size: 1.5rem;
+        }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="vietnam-historical-sites.html">
+                <i class="fas fa-landmark me-2"></i>
+                Du lịch Việt Nam
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav" autocapitalize="on">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="vietnam-historical-sites.html">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vietnam-historical-sites.html">Du lịch Việt Nam</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="dropdown">
+                             <a class="nav-link" id="hovermenu" href="vietnam-historical-sites.html">Địa điểm du lịch</a>                             
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact-form">
+        <div class="container">
+            <h2 class="text-center section-title">LIÊN HỆ</h2>            
+            <!-- Thông báo sẽ được hiển thị ở đây -->
+            <div id="alert-container"></div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <form id="contactForm" action="save_contact.php" method="post">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="name" placeholder="Họ và tên" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" name="phone" placeholder="Số điện thoại">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" name="message" rows="5" placeholder="Nội dung tin nhắn" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger">Gửi tin nhắn</button>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <h4>Thông tin liên hệ</h4>
+                        <hr>
+                        <p><i class="fas fa-map-marker-alt me-2 text-danger"></i> Trảng Dài, Tp. Biên Hòa, Đồng Nai</p>
+                        <p><i class="fas fa-phone me-2 text-danger"></i> (+84) 377 439 XXX (Ngọc Tân)</p>
+                        <p><i class="fas fa-envelope me-2 text-danger"></i> 1923050301@dntu.edu.vn</p>
+                        <div class="mt-4">
+                            <a href="https://zalo.me/g/cmupoa552" class="text-decoration-none me-3" target="anhnhom">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Icon_of_Zalo.svg/2048px-Icon_of_Zalo.svg.png" alt="Zalo" style="width: 40px;" id="anhnhom">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    
+    <!-- Thành viên, những bạn đã cùng LNT làm nên trang web này -->
+    <section class="py-5 bg-light" id="team-members">
+        <div class="container">
+            <h2 class="text-center section-title col-lg-12">CẢM ƠN TẤT CẢ NHỮNG BẠN ĐÃ GÓP PHẦN TẠO NÊN TRANG WEB NÀY</h2>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-2 text-center mb-4">                    
+                    <a href="https://lnt1923050301.id.vn">
+                        <img src="Anh_Thanh_Vien/NT.png" alt="Ảnh Ngọc Tân" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                        <p><strong>Lê Ngọc Tân <br> 1923050301</strong></p>
+                    </a>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/DT.png" alt="Ảnh Đức Thiện" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Phạm Đức Thiện<br>1923050352</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/BT.png" alt="Ảnh Bảo Trâm" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Trần Bảo Trâm<br>1923050181</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/GN.png" alt="Ảnh Giang Nguyễn" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Nguyễn Thị Hương Giang<br>1923051154</strong></p>
+                </div>
+                <div class="col-md-2 text-center mb-4">
+                    <img src="Anh_Thanh_Vien/MN.png" alt="Ảnh Minh Nhật" class="rounded-circle img-fluid mb-2" style="max-width: 150px;">
+                    <p><strong>Nguyễn Minh Nhật<br>1923050749</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>    
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0 text-left">                
+                    <ul class="list-unstyled">
+                        <li><a href="vietnam-historical-sites.html" class="text-white">Trang chủ</a></li>
+                        <li><a href="vietnam-historical-sites.html" class="text-white">Du lịch Việt Nam</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-center">
+                    <h5>Du lịch Việt Nam</h5>
+                    <p class="mb-0">Khám phá và tìm hiểu Việt Nam</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0 text-right">
+                    <ul class="list-unstyled">
+                        <li><a href="vietnam-historical-sites.html" class="text-white">Giới thiệu</a></li>
+                        <li><a href="contact.html" class="text-white">Liên hệ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="mb-0">© 2025 Di sản Việt Nam. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>    
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>    
+    <!-- Form handling script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Kiểm tra tham số URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+        const error = urlParams.get('error');
+        
+        const alertContainer = document.getElementById('alert-container');
+        
+        // Hiển thị thông báo dựa trên tham số URL
+        if (success === '1') {
+            alertContainer.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                    Cảm ơn bạn đã gửi tin nhắn! Chúng tôi sẽ liên hệ lại sớm nhất có thể.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+            
+            // Xóa tham số URL để tránh hiển thị lại khi tải lại trang
+            const newUrl = window.location.pathname;
+            history.replaceState({}, document.title, newUrl);
+        }        
+        // Xử lý form submission để xác thực dữ liệu trước khi gửi
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(event) {
+            let isValid = true;
+            const name = contactForm.elements['name'].value.trim();
+            const email = contactForm.elements['email'].value.trim();
+            const message = contactForm.elements['message'].value.trim();
+            
+            if (!name || !email || !message) {
+                isValid = false;
+                event.preventDefault();
+                alertContainer.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                        Vui lòng điền đầy đủ thông tin bắt buộc.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+            }
+        });
+    });
+    </script>
+</body>
+</html>
